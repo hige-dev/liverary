@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "fetch-libraries": "tsx scripts/fetch-libraries.ts",
-    "deploy": "bash scripts/deploy.sh"
+    "fetch-libraries": "tsx scripts/fetch-libraries.ts"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
