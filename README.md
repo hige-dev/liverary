@@ -1,6 +1,8 @@
 # Liverary
 ![img](./liverary.png)
 
+公開URL: <https://hige-dev.github.io/liverary/>
+
 図書館の近くに住みたい人のための賃貸検索アプリ。
 全国約3,700件の図書館を地図上に表示し、気になる図書館からSUUMOの賃貸検索へワンクリックで飛べます。
 
@@ -17,7 +19,7 @@
 - React / TypeScript
 - Leaflet + react-leaflet
 - Tailwind CSS
-- デプロイ: S3 + CloudFront
+- デプロイ: GitHub Pages（プロジェクトサイト）
 
 ## 開発
 
@@ -40,14 +42,17 @@ npm run fetch-libraries
 
 ## デプロイ
 
-S3 + CloudFront へデプロイします。AWS CLI の設定が必要です。
+GitHub Pages へ自動デプロイされます。
+
+- 公開 URL: https://hige-dev.github.io/liverary/
+- ワークフロー: `.github/workflows/pages.yml`
+- トリガー: `main` ブランチへの push、もしくは Actions タブから手動実行
+
+初回のみ、リポジトリの **Settings → Pages → Build and deployment → Source** を `GitHub Actions` に切り替えてください。
+
+ローカルでプロジェクトサイトと同じパス（`/liverary` 配下）で動作確認したい場合は、basePath を環境変数で指定してください。
 
 ```bash
-npm run deploy
-```
-
-環境変数でバケット名・ディストリビューション ID を上書きできます。
-
-```bash
-S3_BUCKET=s3://my-bucket CLOUDFRONT_DISTRIBUTION_ID=EXXXXXX npm run deploy
+NEXT_PUBLIC_BASE_PATH=/liverary npm run build
+npx serve out
 ```
