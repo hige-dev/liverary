@@ -12,7 +12,8 @@ let cachedLibraries: Library[] | null = null;
 export async function fetchLibraries(): Promise<Library[]> {
   if (cachedLibraries) return cachedLibraries;
 
-  const res = await fetch("/libraries.json");
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const res = await fetch(`${basePath}/libraries.json`);
   cachedLibraries = (await res.json()) as Library[];
   return cachedLibraries;
 }

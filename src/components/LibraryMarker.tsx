@@ -5,8 +5,10 @@ import L from "leaflet";
 import type { Library } from "@/lib/types";
 import { buildSuumoUrl } from "@/lib/suumo";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const libraryIcon = L.icon({
-  iconUrl: "/icons/library-marker.svg",
+  iconUrl: `${basePath}/icons/library-marker.svg`,
   iconSize: [32, 42],
   iconAnchor: [16, 42],
   popupAnchor: [0, -42],
